@@ -889,6 +889,11 @@ virtual client at the leaf index that the external Commit assigns to the new
 LeafNode, using the leaf and path private keys re-derived from the
 DerivationInfo.
 
+This does not apply if the DerivationInfo's `epoch_id` identifies an epoch of
+the emulation group before the most recent Commit that removed an emulator
+client. A removed emulator client can still derive key material from such an
+epoch, and would otherwise keep sharing the virtual client's leaf.
+
 For such groups, the application MUST make the external join material
 available to all current emulator clients before delivering any other content
 from that higher-level group to them. The external join material consists of
